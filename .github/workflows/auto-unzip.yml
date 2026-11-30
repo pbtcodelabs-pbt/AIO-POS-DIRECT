@@ -24,6 +24,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Unzip
         id: un
@@ -68,6 +70,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          python3 .github/zipguard.py || touch /tmp/zg_fail   # 🛡️ زپ کا چوکیدار: پرانی زپ main کا نیا کام نہ مٹائے + جانچ
           git add -A
           if git diff --cached --quiet; then echo "کوئی تبدیلی نہیں"; exit 0; fi
           git commit -m "Auto-unzip:${{ steps.un.outputs.names }}"
@@ -79,3 +82,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || echo "Pages build trigger skipped"
+
+      - name: 🛡️ زپ کا چوکیدار — نتیجہ
+        if: always()
+        run: |
+          if [ -f /tmp/zg_fail ]; then echo "::error::❌ زپ کی جانچ ناکام — کوئی فائل نہیں لگی؛ درست زپ دوبارہ اپلوڈ کریں (تفصیل اوپر)"; exit 1; fi
+          echo "✅ زپ کا چوکیدار: سب ٹھیک"

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'AIODR0312TH241';
+const CACHE_NAME = 'AIODR0312TH242';
 const CORE_ASSETS = [
   './',
   './index.html',

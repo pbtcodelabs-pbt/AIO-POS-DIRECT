@@ -109,3 +109,4 @@
 - **AIODR2911SU237** (🛑 فوری درستی): AIODR2911SU236 میں `sw.js` غلطی سے خالی ہو گیا تھا — AIODR2611TH235 والا پورا واپس، نیا `CACHE_NAME`۔
 - **AIODR0112TU238:** ڈیٹا کی حفاظت قدم 1 (مالک کی منظوری، 30 نومبر): AIO والا `#aioDropGuard` (کلید `aioDr_dropGuard`)۔
 - **AIODR0212WE239 (2 دسمبر، مالک کی اسکرین شاٹ):** نئے گھر پر «No passkeys available» — فنگر پرنٹ کی چابی اسی پتے کی ہوتی ہے جہاں بنی؛ `getTouchIdCredential` اب صرف اسی پتے (`h` = `location.hostname`، پرانی بغیر `h` = github.io) کی چابی مانتا ہے؛ نئے پتے پر PIN سے داخل ہو کر Touch ID دوبارہ جوڑیں۔
+- **AIODR0312TH240 (مالک کا حکم — پلے اسٹور کے پہلے گاہک کی Drive بھری):** `backupToGoogleDrive` میں 403 `storageQuotaExceeded` پر خام JSON کی جگہ صاف پیغام + OK پر `exportBackupData()` (بیک اپ فائل اسی فون میں)۔

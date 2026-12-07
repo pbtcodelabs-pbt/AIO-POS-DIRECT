@@ -3471,7 +3471,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     <div class="loginLogoBadge">🧾</div>
     <h2 id="loginHeading" onclick="handleDevPanelTap()" style="cursor:default; user-select:none;">AIO POS Direct</h2>
     <!-- ---------- 🧪 لاگ ان پیج پر بھی ورژن دکھائیں — بغیر لاگ ان کیے تصدیق ہو سکے کہ لیٹسٹ فائل لائیو ہے (Home page والے بیج جیسا ہی نمبر، اپڈیٹ کرتے وقت دونوں جگہ بدلیں) ---------- -->
-    <div id="loginVersionBadge" onclick="handleDevPanelTap()" style="cursor:default; user-select:none; -webkit-tap-highlight-color:transparent; font-size:10px; color:var(--muted,#64748b); font-weight:700; letter-spacing:.3px; margin-top:-4px; margin-bottom:6px; opacity:.75;">AIODR#248</div>
+    <div id="loginVersionBadge" onclick="handleDevPanelTap()" style="cursor:default; user-select:none; -webkit-tap-highlight-color:transparent; font-size:10px; color:var(--muted,#64748b); font-weight:700; letter-spacing:.3px; margin-top:-4px; margin-bottom:6px; opacity:.75;">AIODR#249</div>
 
     <!-- ---------- ہمیشہ نظر آنے والی سبسکرپشن حیثیت — مختصر ایک لائن، Trial/Subscribed دونوں یہاں ---------- -->
     <div id="loginSubStatus" class="trialEndedBadge" style="display:none;"></div>
@@ -3671,7 +3671,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 <div id="subscriptionGateScreen" style="display:none; position:fixed; inset:0; z-index:3000; background:var(--bg); align-items:center; justify-content:center; flex-direction:column; padding:20px;">
   <div class="loginBox" style="max-width:340px;">
     <h2 onclick="handleDevPanelTap()" style="cursor:pointer;" title="🔒">🔒 Subscription Required</h2>
-    <div class="verBadge" onclick="handleDevPanelTap()"><span class="verDot"></span>AIODR#248</div>
+    <div class="verBadge" onclick="handleDevPanelTap()"><span class="verDot"></span>AIODR#249</div>
     <p id="subGateStatus" style="font-size:13px; color:var(--muted); margin-bottom:14px;"></p>
     <div class="subOnly" style="background:#f1f5f9; border-radius:10px; padding:10px 12px; margin-bottom:16px;">
       <div style="font-size:11px; color:var(--muted); margin-bottom:2px;">Your Device ID (share this with your developer)</div>
@@ -3829,7 +3829,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     <div style="display:flex; flex-direction:column; align-items:center; gap:2px; flex:0 0 auto; margin-left:auto;">
       <span id="connStatusBadge" class="online">Online</span>
       <!-- ---------- بہت چھوٹا بلڈ نمبر — Online بیج کے بالکل نیچے، صاف سفید رنگ میں تاکہ آسانی سے پڑھا جا سکے ---------- -->
-      <span id="topVersionBadge" onclick="handleDevPanelTap()" style="font-size:9px; color:rgba(255,255,255,.85); font-weight:700; letter-spacing:.3px; cursor:default; user-select:none; -webkit-tap-highlight-color:transparent;">AIODR#248</span>
+      <span id="topVersionBadge" onclick="handleDevPanelTap()" style="font-size:9px; color:rgba(255,255,255,.85); font-weight:700; letter-spacing:.3px; cursor:default; user-select:none; -webkit-tap-highlight-color:transparent;">AIODR#249</span>
     </div>
   </div>
 
@@ -11556,7 +11556,7 @@ function migrateNavNumbering(){
   persistAllData();
 }
 function navColor(id){ return NAV_PALETTE[(id - 1) % NAV_PALETTE.length]; }
-function navItemById(id){ return NAV_ITEMS.find(x => x.id === Number(id)); }
+function navItemById(id){ return NAV_ITEMS.find(x => x && x.id === Number(id)); }   /* AIODR#249 (مالک کا حکم — Sasta Dukan کا کریش #579 / #589): خالی چیز پر کبھی نہ رکے */
 
 // ---------- اس یوزر کو کون سی اسکرینیں ملی ہیں — Admin کو سب، Salesman کو صرف ایڈمن کی دی ہوئی ----------
 function navSalesmanAllowed(){
@@ -11568,6 +11568,7 @@ function getAllowedNavItems(){
   if(!role) return [];
   const allowed = role === 'admin' ? null : navSalesmanAllowed();
   return NAV_ITEMS.filter(it => {
+    if(!it) return false;
     if(it.mu && !AIO_MULTIUSER_ENABLED && !(it.screen === 'users' && role === 'admin')) return false;   /* AIODR1111WE170: مالک کو 👤 Users ہمیشہ مینو میں — ملٹی ڈیوائس آن کرنے کا بٹن اب وہیں ہے */
     if(role === 'admin' || it.always) return true;
     if(!it.screen && it.action){ const ak = {openReportCenterModal:'reports', openReplyTemplatesModal:'replytemplates'}[it.action]; return !!ak && allowed.includes(ak); }   /* AIO0911MO198 (#199) */
@@ -11628,7 +11629,7 @@ function renderHomeIconGrid(){
   if(!grid) return;
   document.body.classList.toggle('homeEditing', homeEditMode);
   const ids = getHomeTileIds();
-  const tiles = ids.map(navItemById).filter(Boolean);
+  const tiles = (Array.isArray(ids) ? ids : []).map(navItemById).filter(Boolean);
   grid.innerHTML = `
     <div class="homeTilesHeader">
       <div class="homeSectionLabel">🧭 Shortcuts</div>
@@ -36330,9 +36331,9 @@ try{ storeHydrate(); }catch(e){ _storeHydrating = false; }
   let refreshing = false;
 
   // ---------- AIO910FR005: اس فائل کا ورژن — اپڈیٹ کے بعد پرانا/نیا ورژن دکھانے کے لیے ----------
-  const APP_VERSION = 'AIODR#248'; window.APP_UPD_OLD = APP_VERSION;
+  const APP_VERSION = 'AIODR#249'; window.APP_UPD_OLD = APP_VERSION;
   // ---------- ہر ریلیز پر ایک چھوٹی لائن (انگریزی) — Update complete کارڈ میں دکھتی ہے ----------
-  const UPDATE_NOTE = 'New version style: AIODR#248 (app name + # + number)';
+  const UPDATE_NOTE = 'Fixed: app could stop on the Home screen after auto-login (shortcut icons)';
   const UPD_KEY = 'aioDrUpdateFromVersion';
   function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
   function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
